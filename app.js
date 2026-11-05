@@ -37,6 +37,11 @@
     return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
+  /** Anotácia ako text; adresy webov sú zvýraznené, ale nie sú odkazmi. */
+  function annotHtml(s) {
+    return esc(s).replace(/https?:\/\/\S+?(?=[.,;:!?)]*(\s|$))/g, (u) => `<span class="url">${u}</span>`);
+  }
+
   function fmt(sec) {
     sec = Math.max(0, Math.floor(sec || 0));
     const h = Math.floor(sec / 3600), m = Math.floor(sec / 60) % 60, s = sec % 60;
@@ -392,7 +397,7 @@
     const tags = v.tags.map((t) => `<button class="tag${activeTags.includes(t) ? ' on' : ''}" data-tag="${esc(t)}">${esc(t)}</button>`).join('');
     const head = `<h3>${esc(v.title)}</h3>
       <span class="meta">${v.mandatory ? '<span class="badge mand">Povinné</span>' : ''}<span>${fmt(v.duration)}</span>${statusBadge(v)}</span>`;
-    const body = `${v.annotation ? `<p class="annot">${esc(v.annotation)}</p>` : ''}
+    const body = `${v.annotation ? `<p class="annot">${annotHtml(v.annotation)}</p>` : ''}
       ${tags ? `<div class="vtags">${tags}</div>` : ''}
       ${a.note || a.buttons ? `<div class="vactions">${a.note ? `<span class="note">${esc(a.note)}</span>` : ''}${a.buttons}</div>` : ''}`;
     if (!collapsible) return `<article class="${cls}"><div class="vhead">${head}</div>${body}</article>`;

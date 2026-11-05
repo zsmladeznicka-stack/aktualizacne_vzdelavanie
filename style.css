@@ -176,6 +176,7 @@ details.vcard[open] > summary.vhead { margin-bottom: 0; }
 details.vcard > .annot, details.vcard > .vtags, details.vcard > .vactions { margin-left: 20px; }
 details.vcard[open] { padding-bottom: 14px; }
 .annot { margin: 8px 0 0; font-size: 15px; }
+.annot .url { color: var(--primary); font-weight: 600; overflow-wrap: anywhere; }
 .vtags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
 .vtags .tag { font-size: 13px; padding: 2px 9px; }
 .vactions { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 12px 0 0; }

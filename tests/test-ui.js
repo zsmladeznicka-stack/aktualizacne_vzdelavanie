@@ -70,6 +70,10 @@ setTimeout(() => window.onYouTubeIframeAPIReady(), 30);`;
   await page.fill('#search', '');
   await page.click('#catalog details[data-order="1"] > summary');
   ok(!(await page.isVisible('#catalog details[data-order="1"] .annot')), 'klik zbalí kartu');
+  ok(await page.$eval('#catalog details[data-order="7"] .annot', (p) => {
+    const u = p.querySelector('.url');
+    return u && u.tagName === 'SPAN' && u.textContent === 'https://zlatyfond.sme.sk/' && !p.querySelector('a');
+  }), 'adresa v anotácii je zvýraznená, nie odkaz');
   await page.screenshot({ path: OUT + '/1-home.png', fullPage: true });
 
   // filter nálepok (ALEBO) a vyhľadávanie

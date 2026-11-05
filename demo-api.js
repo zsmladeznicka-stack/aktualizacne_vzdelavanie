@@ -17,7 +17,7 @@ window.DemoApi = (() => {
       annotation: 'Ako učiť dejepis bádateľsky: práca s historickými prameňmi a minulosť z rôznych perspektív.' },
     { order: 7, title: 'Digitálne technológie v predmete Slovenský jazyk a literatúra', duration: 3737,
       tags: ['Slovenčina', 'Humanitné predmety', 'Gamifikácia', 'Projektové vyučovanie', 'Tvorba materiálov'],
-      annotation: 'Ako rozvíjať digitálne kompetencie na hodinách slovenčiny: slovníky, nárečové nástroje, cvičenia a WebQuest.' },
+      annotation: 'Ako rozvíjať digitálne kompetencie na hodinách slovenčiny: slovníky, nárečové nástroje, cvičenia a WebQuest. Zlatý fond: https://zlatyfond.sme.sk/.' },
     { order: 8, title: 'PhotoVoice a participatívne video – kreatívne využitie digitálnych nástrojov v prevencii', duration: 5241,
       tags: ['Prevencia', 'Online svet detí', 'Ochrana údajov', 'Projektové vyučovanie', 'Pre triednych učiteľov'],
       annotation: 'Ako používať metódy PhotoVoice a participatívne video vo vyučovaní a v prevencii.' },
